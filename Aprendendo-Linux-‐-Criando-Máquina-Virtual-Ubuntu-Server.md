@@ -2,7 +2,6 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Aprendendo Linux - Criando Máquina Virtual Ubuntu Server</title>
 </head>
 
 <body>
@@ -52,17 +51,33 @@ mkdir -p /vms/vm-ubuntu01
 </code></pre>
 <p><strong>Para que serve:</strong> Cria a máquina virtual e registra no VirtualBox.</p>
 
+<hr>
+
+<h3>🧱 Configurações da VM</h3>
 <pre><code>vboxmanage modifyvm "vm-ubuntu01" \
---memory 3072 \
---cpus 2 \
+--memory 3072 \        &lt;!-- Memória RAM: 3GB -->
+--cpus 2 \             &lt;!-- Número de CPUs -->
+--vram 8 \             &lt;!-- Memória de vídeo -->
 --boot1 dvd \
 --boot2 disk \
---nic1 nat \
+--boot3 none \
+--boot4 none \
+--chipset piix3 \
+--firmware bios \
+--nic1 nat \           &lt;!-- Rede NAT -->
+--nictype1 82540EM \
+--cableconnected1 on \
+--audio enabled \
+--audiocontroller ac97 \
 --vrde on \
 --vrdeport 5001 \
---vrdeauthtype null
+--vrdeauthtype null \
+--pae on \
+--ioapic on \
+--nestedpaging on \
+--largepages on
 </code></pre>
-<p><strong>Para que serve:</strong> Configura memória, CPUs, boot, NIC e VRDE.</p>
+<p><strong>Para que serve:</strong> Configura memória, CPU, VRAM, boot, NIC, áudio, VRDE e recursos de virtualização.</p>
 
 <hr>
 
@@ -78,26 +93,28 @@ mkdir -p /vms/vm-ubuntu01
 vboxmanage storageattach "vm-ubuntu01" --storagectl "SATA Controller" --port 0 --device 0 --type hdd --medium /vms/disks/vm-ubuntu01.vdi
 vboxmanage storageattach "vm-ubuntu01" --storagectl "SATA Controller" --port 1 --device 0 --type dvddrive --medium /vms/isos/ubuntu-24.04.3-live-server-amd64.iso
 </code></pre>
-<p><strong>Para que serve:</strong> Configura o controlador SATA e anexa o disco e a ISO da VM.</p>
+<p><strong>Para que serve:</strong> Configura a controladora SATA e anexa o disco e a ISO.</p>
 <p><strong>Importante:</strong> Corrigir caminhos para evitar erro <code>VERR_FILE_NOT_FOUND</code>.</p>
 
 <hr>
 
-<h3>🧱 Ajustes Adicionais</h3>
+<h3>🧱 Ajustes Adicionais da VM</h3>
 <ul>
 <li>Chipset: piix3</li>
 <li>Firmware: BIOS</li>
-<li>3D e 2D Acceleration: desativados</li>
-<li>Áudio: habilitado</li>
-<li>VRDE: habilitado na porta 5001</li>
-<li>NIC: NAT</li>
-<li>Boot por DVD e depois HD</li>
+<li>Memória RAM: 3GB</li>
+<li>VRAM: 8MB</li>
+<li>CPU: 2 cores</li>
+<li>Boot devices: DVD &gt; HD</li>
+<li>NIC: NAT, tipo 82540EM</li>
+<li>VRDE: habilitado na porta 5001, sem autenticação</li>
+<li>Áudio: AC97 habilitado</li>
+<li>2D/3D Acceleration: desativado</li>
+<li>PAE: habilitado</li>
+<li>IOAPIC: habilitado</li>
+<li>Nested Paging: habilitado</li>
+<li>Large Pages: habilitado</li>
 </ul>
-
-<pre><code>vboxmanage showvminfo "vm-ubuntu01"
-vboxmanage showvminfo "vm-ubuntu01" | grep -E "Memory size|Number of CPUs|Boot Device"
-</code></pre>
-<p><strong>Para que serve:</strong> Conferir configurações e informações da VM.</p>
 
 <hr>
 
@@ -115,7 +132,7 @@ vboxmanage controlvm "vm-ubuntu01" poweroff
 <li>Porta VRDE: 5001</li>
 <li>Cliente RDP: Windows Remote Desktop, Microsoft Remote Desktop (Mac) ou rdesktop</li>
 </ul>
-<p><strong>Observação:</strong> A tela de login pedida pelo RDP é da VM (Ubuntu Server), não do servidor físico.</p>
+<p><strong>Observação:</strong> Ao tentar conectar via VRDE, a tela de login inicialmente solicitada é do <em>servidor físico</em>, pois a VM ainda não possui sistema instalado. Após acessar o servidor físico, é possível iniciar a VM e realizar a instalação do Ubuntu Server.</p>
 
 <hr>
 
@@ -148,7 +165,7 @@ vboxmanage controlvm "vm-ubuntu01" poweroff
 <h3>🧱 Próximos Passos</h3>
 <ul>
 <li>Instalar Ubuntu Server via ISO usando RDP/VRDE</li>
-<li>Criar usuário e senha</li>
+<li>Criar usuário e senha na instalação</li>
 <li>Remover ISO do drive virtual após instalação:
 <pre><code>vboxmanage storageattach "vm-ubuntu01" --storagectl "SATA Controller" --port 1 --device 0 --medium none
 </code></pre>
@@ -158,8 +175,6 @@ vboxmanage controlvm "vm-ubuntu01" poweroff
 
 <hr>
 
-<h3>🧱 Automação</h3>
-<p>Podemos criar um script <code>.sh</code> que automatiza toda a criação da VM com disco, ISO e VRDE configurados.</p>
 
 </body>
 </html>
