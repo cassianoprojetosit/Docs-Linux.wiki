@@ -14,7 +14,7 @@
 
 <h2>📂 Menu de Tutoriais</h2>
 <ul>
-    <li>💾 <a href="Expansao%20de%20HD">Gerenciamento e Expansão de Disco com LVM</a></li>
+    <li>💾 <a href="#criando-vm">Criando Máquina Virtual Ubuntu Server no VirtualBox</a></li>
     <li>💻 <a href="Criando%20VM%20Ubuntu%20Server">Criando Máquina Virtual Ubuntu Server</a></li>
 </ul>
 
