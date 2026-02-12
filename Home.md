@@ -14,8 +14,8 @@
 
 <h2>📂 Menu de Tutoriais</h2>
 <ul>
-    <li>💾 <a href="https://github.com/cassianoprojetosit/Docs-Linux/wiki/Aprendendo-Linux-%E2%80%90-Criando-M%C3%A1quina-Virtual-Ubuntu-Server)">Criando Máquina Virtual Ubuntu Server no VirtualBox</a></li>
-    <li>💻 <a href="Criando%20VM%20Ubuntu%20Server">Criando Máquina Virtual Ubuntu Server</a></li>
+    <li>💾 <a href="https://github.com/cassianoprojetosit/Docs-Linux/wiki/Aprendendo-Linux-%E2%80%90-Criando-M%C3%A1quina-Virtual-Ubuntu-Server">Criando Máquina Virtual Ubuntu Server no VirtualBox</a></li>
+    <li>💻 <a href=["Criando%20VM%20Ubuntu%20Server](https://github.com/cassianoprojetosit/Docs-Linux/wiki/Aprendendo-Linux-%E2%80%90-Utilizando-o-Ubuntu-Server)">Criando Máquina Virtual Ubuntu Server</a></li>
 </ul>
 
 <hr>
