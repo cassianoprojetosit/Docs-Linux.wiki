@@ -1,1 +1,34 @@
-Welcome to the Docs-Linux wiki!
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+</head>
+
+<body>
+
+<h1>📘 Aprendendo Linux</h1>
+
+<p>Bem-vindo ao Wiki! Aqui você encontra todos os tutoriais disponíveis para aprender Linux e criar projetos no VirtualBox.</p>
+
+<hr>
+
+<h2>📂 Menu de Tutoriais</h2>
+<ul>
+    <li>💾 <a href="Expansao%20de%20HD">Gerenciamento e Expansão de Disco com LVM</a></li>
+    <li>💻 <a href="Criando%20VM%20Ubuntu%20Server">Criando Máquina Virtual Ubuntu Server</a></li>
+</ul>
+
+<hr>
+
+<h2>ℹ️ Sobre o Autor</h2>
+<p>Este conteúdo foi criado por <strong>Cassiano Projetos IT</strong>.</p>
+
+<hr>
+
+<footer>
+<p>GitHub Wiki - Aprendendo Linux</p>
+</footer>
+
+</body>
+</html>
+
